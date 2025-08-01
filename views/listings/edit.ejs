@@ -1,0 +1,54 @@
+<% layout("/layouts/boilerplate") %>
+<div class="row">
+  <div class="col-8 offset-2">
+  <body>
+    <h3>Edit your Listing</h3>
+    <form method="POST" action="/listings/<%= listing._id %>?_method=PUT" novalidate class="needs-validation" enctype="multipart/form-data">
+      <div class="mb-3">
+        <lable name="title" class="form-lable">Title</lable>
+        <input name="listing[title]" placeholder="enter title" type="text" class="form-control" value="<%=listing.title %>" required/>
+        <div class="valid-feedback">Nice Title</div>
+         <div class="invalid-feedback">Plese enter Title</div>
+
+      </div>
+  
+      <div class="mb-3">
+        <lable name="description" class="form-lable">Description</lable>
+        <textarea name="listing[description]" class="form-control" value="<%=listing.description %>" required></textarea>
+        <div class="invalid-feedback">Plese enter short Discription </div>
+        
+        <div class="mb-3 ">
+        Original Listing Image <br />
+        <img src="<%= originalImageUrl %>" />
+        </div>
+
+      </div>
+        <lable name="image" class="form-lable">Upload New Image</lable>
+        <input name="listing[image]" placeholder="enter image URL/Link" class="form-control" type="file" />
+      
+      <div class="row">
+      <div class="mb-3 col-md-4">
+        <lable name="price" class="form-lable">Price</lable>
+        <input name="listing[price]" placeholder="enter price" class="form-control" type="number" value="<%=listing.price %>" required/>
+        <div class="invalid-feedback">Enter Valid price</div>
+      </div>
+
+      <div class="mb-3 col-md-8">
+        <lable name="country" class="form-lable">Country</lable>
+        <input name="listing[country]" placeholder="enter country" class="form-control" type="text" value="<%=listing.country %>" required/>
+         <div class="invalid-feedback">Enter Valid Country name</div>
+      </div>
+      </div>
+      
+      <div class="mb-3">
+        <lable name="location" class="form-lable">Location</lable>
+        <input name="listing[location]" placeholder="enter location" class="form-control" type="text" value="<%=listing.location %>" required/>
+         <div class="invalid-feedback">Enter Valid Location</div>
+      </div>
+  <br /><br/>
+  <button class="btn btn-dark edit-btn">Edit</button>
+   <br /><br/>
+    </form>
+  </body>
+</div>
+</div>
